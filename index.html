@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biontes Mühendislik | Gaziantep Doğalgaz, Kombi & Petek Satışı</title>
+    <style>
+        /* Genel Tasarım Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Üst Menü (Header) */
+        header {
+            background-color: #1a365d;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: #ff6b6b;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: white;
+            font-size: 14px;
+            display: block;
+            font-weight: normal;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Karşılama Alanı (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.85)), url('https://images.unsplash.com/photo-1585338107529-13afc5f02586?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 700px;
+        }
+
+        .btn-iletisim {
+            background-color: #25d366; /* WhatsApp Yeşili */
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-iletisim:hover {
+            background-color: #20ba5a;
+        }
+
+        /* Ürünler Bölümü */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a365d;
+            font-size: 28px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 30px 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e1e8ed;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-icon {
+            font-size: 55px;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            margin-bottom: 12px;
+            color: #1a365d;
+            font-size: 22px;
+        }
+
+        .product-card p {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2b6cb0;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .btn-detay {
+            background-color: #1a365d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-detay:hover {
+            background-color: #2b6cb0;
+        }
+
+        /* İletişim ve Alt Bilgi (Footer) */
+        footer {
+            background-color: #1a365d;
+            color: white;
+            padding: 50px 5% 20px 5%;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+        }
+
+        .footer-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-box h4 {
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            font-size: 18px;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .footer-box p {
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-box a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-box a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 14px;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>BİONTES MÜHENDİSLİK</h1>
+            <span>Gaziantep Doğalgaz, Kombi & Petek Çözümleri</span>
+        </div>
+        <nav>
+            <a href="#anasayfa">Anasayfa</a>
+            <a href="#urunler">Ürünlerimiz</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="anasayfa">
+        <h2>Gaziantep'in Güvenilir Isı Ortağı</h2>
+        <p>Biontes Mühendislik güvencesiyle en kaliteli kombi ve petek modelleri, profesyonel montaj ve mühendislik çözümleriyle kapınızda.</p>
+        <a href="https://wa.me/905512442996?text=Merhaba,%20kombi%20ve%20petek%20fiyatları%20hakkında%20bilgi%20almak%20istiyorum." class="btn-iletisim" target="_blank">🟢 WhatsApp'tan Teklif Al</a>
+    </section>
+
+    <div class="container" id="urunler">
+        <h2 class="section-title">Öne Çıkan Ürün ve Hizmetlerimiz</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-icon">🔥</div>
+                <h3>Yoğuşmalı Kombi Modelleri</h3>
+                <p>Yüksek tasarruflu, yeni nesil yoğuşmalı kombilerle kış aylarında faturanızı düşürün. Gaziantep evlerine en uygun markalar.</p>
+                <span class="price">En Uygun Fiyat Garantisi</span>
+                <a href="https://wa.me/905512442996?text=Kombi%20modelleri%20ve%20fiyatları%20hakkında%20bilgi%20alabilir%20miyim?" class="btn-detay" target="_blank">Fiyat Sor / Detaylar</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">❄️</div>
+                <h3>Panel Petek & Radyatör</h3>
+                <p>Yüksek ısı verimliliğine sahip, paslanmaya karşı dayanıklı ve uzun ömürlü panel radyatör çeşitleri dükkanımızda.</p>
+                <span class="price">Ölçüye Göre Fiyat</span>
+                <a href="https://wa.me/905512442996?text=Petek%20fiyatları%20ve%20ölçüleri%20hakkında%20bilgi%20alabilir%20miyim?" class="btn-detay" target="_blank">Fiyat Sor / Detaylar</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🛠️</div>
+                <h3>Mühendislik & Proje</h3>
+                <p>Doğalgaz proje çizimi, kombi montajı ve tesisat yenileme işlemleriniz uzman mühendis kadromuzla hızlıca tamamlanır.</p>
+                <span class="price">Ücretsiz Keşif İmkanı</span>
+                <a href="https://wa.me/905512442996?text=Doğalgaz%20projesi%20ve%20montaj%20hizmetiniz%20hakkında%20görüşmek%20istiyorum." class="btn-detay" target="_blank">Bilgi Al</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="iletisim">
+        <div class="footer-content">
+            <div class="footer-box">
+                <h4>Biontes Mühendislik</h4>
+                <p>Gaziantep genelinde kombi satışı, petek montajı, doğalgaz proje çözümleri ve mühendislik hizmetleri sunuyoruz. Güvenli ve ekonomik ısınmanın adresi.</p>
+            </div>
+            <div class="footer-box">
+                <h4>İletişim Bilgileri</h4>
+                <p>📍 <strong>Adres:</strong> 60. Yıl Mah. 78010 Nolu Cadde No: 17/A Şahinbey / Gaziantep</p>
+                <p>📞 <strong>Telefon:</strong> <a href="tel:05512442996">0551 244 29 96</a></p>
+                <p>🟢 <strong>WhatsApp:</strong> <a href="https://wa.me/905512442996" target="_blank">0551 244 29 96</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Biontes Mühendislik. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
